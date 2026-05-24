@@ -28,8 +28,11 @@ PASSO 2 — GERAR SEU TOKEN DE ACESSO
 PASSO 3 — COLE NO SHELL DO REPLIT (substitua os 3 valores indicados)
 ================================================================================
 
-ATENÇÃO: O Replit tem um sistema próprio de autenticação git que precisa
-ser desabilitado antes do push. O comando abaixo já faz isso automaticamente.
+!! IMPORTANTE — POR QUE USAMOS GIT_ASKPASS='' !!
+O Replit força uma variável de sistema chamada GIT_ASKPASS=replit-git-askpass
+que intercepta qualquer autenticação git e bloqueia o push.
+Colocar GIT_ASKPASS='' na frente do comando desativa isso apenas naquele push,
+sem mudar nada no sistema.
 
 Substitua antes de colar:
   SEU_TOKEN      → token copiado no passo acima
@@ -40,24 +43,30 @@ Substitua antes de colar:
 
 git config --global user.name "SEU_USUARIO"
 git config --global user.email "omaiorrateiomarketingdigital@gmail.com"
-git config --global credential.helper ''
 git remote set-url origin https://SEU_TOKEN@github.com/SEU_USUARIO/NOME_DO_REPO.git 2>/dev/null || git remote add origin https://SEU_TOKEN@github.com/SEU_USUARIO/NOME_DO_REPO.git
 git add .
 git commit -m "Setup completo: Hermes Agent + Hermes Web UI funcionando 100%" 2>/dev/null || echo "Nada novo para commitar, seguindo para o push..."
-git push -u origin main
+GIT_ASKPASS='' git push -u origin main
 
 ────────────────── ATÉ AQUI ─────────────────────────────────────────────────
 
-A linha  git config --global credential.helper ''  desabilita o sistema
-interno do Replit (replit-git-askpass) que bloqueava o token da URL.
-Com isso o push sobe direto sem pedir senha.
+================================================================================
+EXEMPLO REAL PREENCHIDO (como ficaria com os seus dados)
+================================================================================
+
+git config --global user.name "testename"
+git config --global user.email "omaiorrateiomarketingdigital@gmail.com"
+git remote set-url origin https://ghp_SEU_TOKEN_AQUI@github.com/testename/TESTANDO.git 2>/dev/null || git remote add origin https://ghp_SEU_TOKEN_AQUI@github.com/testename/TESTANDO.git
+git add .
+git commit -m "Setup completo: Hermes Agent + Hermes Web UI funcionando 100%" 2>/dev/null || echo "Nada novo para commitar, seguindo para o push..."
+GIT_ASKPASS='' git push -u origin main
 
 ================================================================================
 SE O GIT DISSER "nothing to commit" — ISSO É NORMAL
 ================================================================================
 
-O Replit faz commits automáticos. Se aparecer essa mensagem, é porque os
-arquivos já estão salvos. O push ainda vai funcionar normalmente em seguida.
+O Replit faz commits automáticos nos bastidores. Se aparecer essa mensagem,
+os arquivos já estão salvos. O push vai funcionar normalmente na linha seguinte.
 
 ================================================================================
 VERIFICAÇÃO — APÓS O PUSH
@@ -78,12 +87,9 @@ Você deve ver todos os arquivos, incluindo:
 PARA COMMITS FUTUROS (quando fizer mudanças novas)
 ================================================================================
 
-git config --global credential.helper ''
 git add .
 git commit -m "Descricao da mudanca"
-git push
-
-(O remote já fica salvo, só precisa desses 4 comandos da próxima vez.)
+GIT_ASKPASS='' git push
 
 ================================================================================
 O QUE NÃO VAI PARA O GITHUB (recriado automaticamente pelo setup.sh)
