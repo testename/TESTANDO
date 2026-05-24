@@ -1,0 +1,102 @@
+================================================================================
+  PASSO A PASSO — SUBIR ESTE PROJETO PARA O GITHUB
+  (Hermes Agent + Hermes Web UI no Replit)
+================================================================================
+
+IMPORTANTE ANTES DE COMEÇAR
+────────────────────────────
+Duas pastas ficam FORA do repositório (são criadas durante o setup, não vão
+para o GitHub por serem grandes demais e específicas do ambiente):
+
+  /home/runner/hermes-env      ← ambiente Python com o Hermes Agent
+  /home/runner/hermes-webui    ← código-fonte do Hermes Web UI
+
+Tudo que está dentro de /home/runner/workspace (os arquivos do Replit) vai
+para o GitHub normalmente.
+
+================================================================================
+PARTE 1 — CRIAR O REPOSITÓRIO NO GITHUB
+================================================================================
+
+1. Acesse https://github.com e faça login.
+
+2. Clique em "New" (botão verde no canto superior esquerdo).
+
+3. Preencha:
+   - Repository name: hermes-replit   (ou qualquer nome que preferir)
+   - Visibility: Private (recomendado) ou Public
+   - NÃO marque "Add a README file" (o projeto já tem arquivos)
+   - NÃO marque "Add .gitignore" (o projeto já tem)
+   - Clique em "Create repository"
+
+4. Copie a URL do repositório que o GitHub mostrar, no formato:
+   https://github.com/SEU_USUARIO/hermes-replit.git
+
+================================================================================
+PARTE 2 — CONFIGURAR O GIT NO REPLIT (Shell)
+================================================================================
+
+Abra o Shell do Replit (aba "Shell" no painel inferior) e execute:
+
+5. Configure seu nome e e-mail do GitHub:
+   git config --global user.name "Seu Nome"
+   git config --global user.email "seu@email.com"
+
+6. Conecte ao repositório remoto (substitua pela sua URL copiada no passo 4):
+   git remote add origin https://github.com/SEU_USUARIO/hermes-replit.git
+
+   (Se já existir um remote chamado "origin", use este comando antes:)
+   git remote set-url origin https://github.com/SEU_USUARIO/hermes-replit.git
+
+7. Verifique se há arquivos para commitar:
+   git status
+
+8. Se aparecerem arquivos não commitados, adicione e commite:
+   git add .
+   git commit -m "Setup completo: Hermes Agent + Hermes Web UI"
+
+9. Envie para o GitHub:
+   git push -u origin main
+
+10. O GitHub pedirá seu usuário e senha. Para a senha, USE UM TOKEN DE ACESSO
+    (não a senha da conta). Para criar um token:
+    - Acesse: https://github.com/settings/tokens
+    - Clique "Generate new token (classic)"
+    - Marque permissão: "repo" (full control)
+    - Clique "Generate token" e copie o token gerado
+    - Cole esse token quando o Git pedir a senha
+
+================================================================================
+PARTE 3 — VERIFICAR
+================================================================================
+
+11. Acesse https://github.com/SEU_USUARIO/hermes-replit no navegador.
+    Você deve ver todos os arquivos do workspace, incluindo:
+    - artifacts/hermes-webui/  (scripts de start e proxy)
+    - artifacts/api-server/
+    - lib/
+    - scripts/
+    - pnpm-workspace.yaml
+    - package.json
+    - replit.md
+
+================================================================================
+O QUE ESTÁ NO REPOSITÓRIO vs O QUE NÃO ESTÁ
+================================================================================
+
+✅ ESTÁ NO GITHUB:
+  - artifacts/hermes-webui/start-hermes-webui.sh
+  - artifacts/hermes-webui/proxy.py
+  - artifacts/hermes-webui/.replit-artifact/artifact.toml
+  - artifacts/api-server/  (servidor Express - skeleton)
+  - lib/, scripts/, pnpm-workspace.yaml, package.json
+
+❌ NÃO ESTÁ NO GITHUB (recriado no setup):
+  - /home/runner/hermes-env/       (venv Python com o Hermes Agent v0.14.0)
+  - /home/runner/hermes-webui/     (código-fonte do Hermes Web UI v0.51.130)
+  - /home/runner/.hermes/          (configurações pessoais: API key, config.yaml)
+  - node_modules/                  (recriado com pnpm install)
+
+================================================================================
+FIM — SUBIR_GITHUB.txt
+================================================================================

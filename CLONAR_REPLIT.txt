@@ -1,0 +1,208 @@
+================================================================================
+  PASSO A PASSO — CLONAR E RECRIAR EXATAMENTE NO REPLIT
+  (Hermes Agent v0.14.0 + Hermes Web UI v0.51.130)
+================================================================================
+
+PRÉ-REQUISITOS
+──────────────
+- Conta no Replit: https://replit.com
+- Conta no GitHub com o repositório já criado (veja SUBIR_GITHUB.txt)
+- Uma chave de API de um provedor de IA (ex: OpenRouter, OpenAI, Anthropic)
+
+================================================================================
+PASSO 1 — IMPORTAR O REPOSITÓRIO NO REPLIT
+================================================================================
+
+1. Acesse https://replit.com e faça login.
+
+2. Clique em "+ Create Repl" (botão no canto superior esquerdo).
+
+3. Escolha a aba "Import from GitHub".
+
+4. Cole a URL do seu repositório:
+   https://github.com/SEU_USUARIO/hermes-replit
+
+5. Clique em "Import from GitHub".
+   O Replit vai detectar automaticamente como Node.js / pnpm.
+
+6. Aguarde o Replit terminar a importação e abrir o workspace.
+
+================================================================================
+PASSO 2 — ABRIR O SHELL E INSTALAR DEPENDÊNCIAS NODE.JS
+================================================================================
+
+7. Na interface do Replit, abra o Shell (aba "Shell" no painel inferior).
+
+8. Instale as dependências do workspace pnpm:
+   pnpm install
+
+   (Aguarde terminar — pode levar 1-2 minutos na primeira vez)
+
+================================================================================
+PASSO 3 — INSTALAR O HERMES AGENT (PYTHON)
+================================================================================
+
+9. Crie o ambiente virtual Python 3.11 com uv:
+   uv venv /home/runner/hermes-env --python=python3.11
+
+10. Instale o Hermes Agent v0.14.0 no ambiente:
+    uv pip install --python=/home/runner/hermes-env/bin/python hermes-agent==0.14.0
+
+11. Crie o link simbólico para o binário hermes:
+    mkdir -p ~/.local/bin
+    ln -sf /home/runner/hermes-env/bin/hermes ~/.local/bin/hermes
+
+12. Verifique se instalou corretamente:
+    /home/runner/hermes-env/bin/python -c "import importlib.metadata; print(importlib.metadata.version('hermes-agent'))"
+    
+    Deve exibir: 0.14.0
+
+================================================================================
+PASSO 4 — CLONAR O HERMES WEB UI
+================================================================================
+
+13. Clone o repositório oficial do Hermes Web UI:
+    git clone https://github.com/nesquena/hermes-webui /home/runner/hermes-webui
+
+14. Instale as dependências Python do Web UI no ambiente hermes-env:
+    /home/runner/hermes-env/bin/pip install -r /home/runner/hermes-webui/requirements.txt
+
+15. Verifique se os arquivos existem:
+    ls /home/runner/hermes-webui/server.py
+    
+    Deve aparecer o arquivo server.py sem erro.
+
+================================================================================
+PASSO 5 — VERIFICAR OS SCRIPTS (JÁ VÊM DO REPOSITÓRIO)
+================================================================================
+
+Os arquivos abaixo já estão no repositório clonado do GitHub, NÃO precisa
+recriar:
+
+   artifacts/hermes-webui/start-hermes-webui.sh   ← script de inicialização
+   artifacts/hermes-webui/proxy.py                ← proxy reverso
+   artifacts/hermes-webui/.replit-artifact/artifact.toml  ← configuração
+
+16. Garanta que o script de start tem permissão de execução:
+    chmod +x /home/runner/workspace/artifacts/hermes-webui/start-hermes-webui.sh
+
+================================================================================
+PASSO 6 — CONFIGURAR OS WORKFLOWS NO REPLIT
+================================================================================
+
+17. No painel esquerdo do Replit, clique em "Workflows" (ícone de engrenagem
+    ou menu hambúrguer).
+
+18. Verifique se os 3 workflows estão presentes:
+
+    a) "artifacts/hermes-webui: web"
+       Comando: bash /home/runner/workspace/artifacts/hermes-webui/start-hermes-webui.sh
+
+    b) "artifacts/api-server: API Server"
+       Comando: pnpm --filter @workspace/api-server run dev
+
+    c) "artifacts/mockup-sandbox: Component Preview Server"
+       Comando: pnpm --filter @workspace/mockup-sandbox run dev
+
+    Se algum não aparecer, crie manualmente com os comandos acima.
+
+19. Inicie todos os workflows clicando em "Run" em cada um deles.
+
+================================================================================
+PASSO 7 — ACESSAR E CONFIGURAR O HERMES WEB UI
+================================================================================
+
+20. Clique no botão "Open" ou "Preview" no Replit para abrir a interface.
+    A URL será algo como: https://SEU-REPLIT.replit.dev/
+
+21. O wizard de "FIRST RUN" irá aparecer. Você verá:
+    - Hermes Agent: "Detected and importable" ✅
+    - Provider config: "Needs verification"
+    - Password: "Not enabled yet"
+
+22. Clique em "Continue" para configurar o provedor de IA.
+
+23. Na tela "Provider setup", preencha suas credenciais:
+    
+    EXEMPLO com OpenRouter (gratuito para testar):
+    - Provider: openrouter
+    - API Key: sk-or-... (obtenha em https://openrouter.ai/keys)
+    - Model: anthropic/claude-3.5-sonnet (ou qualquer modelo disponível)
+    
+    EXEMPLO com OpenAI:
+    - Provider: openai
+    - API Key: sk-... (obtenha em https://platform.openai.com/api-keys)
+    - Model: gpt-4o
+
+24. Clique em "Save" e depois "Continue".
+
+25. Configure workspace e modelo padrão, clique em "Finish".
+
+26. O chat do Hermes abrirá pronto para uso!
+
+================================================================================
+VERIFICAÇÃO FINAL — TUDO DEVE ESTAR ASSIM
+================================================================================
+
+✅ URL raiz (/) → abre o Hermes Web UI (chat de IA)
+✅ Hermes Agent → "Detected and importable"
+✅ Provider config → "Verified" (após configurar a API key)
+✅ Chat funcionando → mensagens sendo respondidas pela IA
+
+================================================================================
+ESTRUTURA FINAL DAS PASTAS (após todos os passos)
+================================================================================
+
+/home/runner/
+├── workspace/                   ← repositório GitHub (clonado pelo Replit)
+│   ├── artifacts/
+│   │   ├── hermes-webui/        ← scripts de start e proxy (vem do repo)
+│   │   ├── api-server/          ← servidor Express (skeleton, vem do repo)
+│   │   └── mockup-sandbox/      ← canvas de mockup (vem do repo)
+│   ├── lib/
+│   ├── scripts/
+│   ├── pnpm-workspace.yaml
+│   └── package.json
+├── hermes-env/                  ← criado no PASSO 3 (Python venv)
+│   └── lib/python3.11/site-packages/hermes_*/
+├── hermes-webui/                ← clonado no PASSO 4 (código do servidor web)
+│   └── server.py
+└── .hermes/                     ← criado pelo wizard (config.yaml, .env com API key)
+    ├── config.yaml
+    └── .env
+
+================================================================================
+RESOLUÇÃO DE PROBLEMAS COMUNS
+================================================================================
+
+PROBLEMA: "Cannot GET /api/profiles"
+SOLUÇÃO: O api-server não deve ter o path "/api" no artifact.toml.
+  Verifique: artifacts/api-server/.replit-artifact/artifact.toml
+  O campo paths deve ser: paths = []
+
+PROBLEMA: Hermes Agent aparece como "Missing"
+SOLUÇÃO: A variável HERMES_WEBUI_AGENT_DIR não está apontando certo.
+  Verifique se existe: /home/runner/hermes-env/lib/python3.11/site-packages/hermes_cli/
+  Reexecute os passos 9 e 10.
+
+PROBLEMA: O workflow não inicia / porta já em uso
+SOLUÇÃO: Reinicie o workflow pelo painel de Workflows do Replit.
+
+PROBLEMA: "ModuleNotFoundError" ao iniciar o servidor web
+SOLUÇÃO: As dependências do requirements.txt não foram instaladas.
+  Execute: /home/runner/hermes-env/bin/pip install -r /home/runner/hermes-webui/requirements.txt
+
+================================================================================
+VERSÕES TESTADAS E CONFIRMADAS FUNCIONANDO
+================================================================================
+
+  Node.js:         v24.13.0
+  pnpm:            10.26.1
+  Python:          3.11.14
+  Hermes Agent:    0.14.0
+  Hermes Web UI:   v0.51.130 (commit mais recente do repo nesquena/hermes-webui)
+  Sistema:         Linux x64 (NixOS - Replit)
+
+================================================================================
+FIM — CLONAR_REPLIT.txt
+================================================================================

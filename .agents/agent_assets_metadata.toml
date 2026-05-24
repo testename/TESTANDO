@@ -1,0 +1,14 @@
+uploads = []
+generated = []
+
+[[outputs]]
+id = "JuW7QDNVz6rL99n6bZOHG"
+uri = "file://SUBIR_GITHUB.txt"
+type = "text"
+title = "Passo a passo — Subir para o GitHub"
+
+[[outputs]]
+id = "-yad05MEM2fmFBLmp0vPn"
+uri = "file://CLONAR_REPLIT.txt"
+type = "text"
+title = "Passo a passo — Clonar e recriar no Replit"
