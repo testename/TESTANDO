@@ -39,11 +39,14 @@ Substitua antes de colar:
   SEU_USUARIO    → seu usuário do GitHub          (ex: testename)
   NOME_DO_REPO   → nome do repositório criado     (ex: TESTANDO)
 
+!! FORMATO CORRETO DA URL: https://USUARIO:TOKEN@github.com/...  !!
+!! NAO coloque só o token — precisa ser USUARIO:TOKEN juntos       !!
+
 ────────────────── COPIE DAQUI ──────────────────────────────────────────────
 
 git config --global user.name "SEU_USUARIO"
 git config --global user.email "omaiorrateiomarketingdigital@gmail.com"
-git remote set-url origin https://SEU_TOKEN@github.com/SEU_USUARIO/NOME_DO_REPO.git 2>/dev/null || git remote add origin https://SEU_TOKEN@github.com/SEU_USUARIO/NOME_DO_REPO.git
+GIT_ASKPASS='' git remote set-url origin https://SEU_USUARIO:SEU_TOKEN@github.com/SEU_USUARIO/NOME_DO_REPO.git 2>/dev/null || GIT_ASKPASS='' git remote add origin https://SEU_USUARIO:SEU_TOKEN@github.com/SEU_USUARIO/NOME_DO_REPO.git
 git add .
 git commit -m "Setup completo: Hermes Agent + Hermes Web UI funcionando 100%" 2>/dev/null || echo "Nada novo para commitar, seguindo para o push..."
 GIT_ASKPASS='' git push -u origin main
@@ -56,7 +59,7 @@ EXEMPLO REAL PREENCHIDO (como ficaria com os seus dados)
 
 git config --global user.name "testename"
 git config --global user.email "omaiorrateiomarketingdigital@gmail.com"
-git remote set-url origin https://ghp_SEU_TOKEN_AQUI@github.com/testename/TESTANDO.git 2>/dev/null || git remote add origin https://ghp_SEU_TOKEN_AQUI@github.com/testename/TESTANDO.git
+GIT_ASKPASS='' git remote set-url origin https://testename:ghp_SEU_TOKEN_AQUI@github.com/testename/TESTANDO.git 2>/dev/null || GIT_ASKPASS='' git remote add origin https://testename:ghp_SEU_TOKEN_AQUI@github.com/testename/TESTANDO.git
 git add .
 git commit -m "Setup completo: Hermes Agent + Hermes Web UI funcionando 100%" 2>/dev/null || echo "Nada novo para commitar, seguindo para o push..."
 GIT_ASKPASS='' git push -u origin main
