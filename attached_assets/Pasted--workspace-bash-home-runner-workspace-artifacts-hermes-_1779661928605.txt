@@ -1,0 +1,45 @@
+~/workspace$ bash /home/runner/workspace/artifacts/hermes-webui/start-hermes-webui.sh
+[start] Iniciando hermes-webui na porta 8787...
+Could not import tool module tools.browser_dialog_tool: No module named 'websockets'
+
+  Hermes Web UI -- startup config
+  --------------------------------
+  repo root   : /home/runner/hermes-webui
+  agent dir   : /home/runner/hermes-env/lib/python3.11/site-packages  [ok]
+  python      : python3
+  state dir   : /home/runner/.hermes/webui
+  workspace   : /home/runner/workspace
+  host:port   : 127.0.0.1:8787
+  config file : /home/runner/.hermes/config.yaml  (not found, using defaults)
+
+  [tip] No password set. Any process on this machine can read sessions
+        and memory via the local API. Set HERMES_WEBUI_PASSWORD to
+        enable authentication.
+Traceback (most recent call last):
+  File "/home/runner/hermes-webui/server.py", line 471, in <module>
+    main()
+  File "/home/runner/hermes-webui/server.py", line 432, in main
+    httpd = QuietHTTPServer((HOST, PORT), Handler)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/hermes-webui/server.py", line 132, in __init__
+    super().__init__(*args, **kwargs)
+  File "/nix/store/6334pjf6w2q623rgvwi499qaiym1p6yv-python3-3.11.14/lib/python3.11/socketserver.py", line 456, in __init__
+    self.server_bind()
+  File "/nix/store/6334pjf6w2q623rgvwi499qaiym1p6yv-python3-3.11.14/lib/python3.11/http/server.py", line 136, in server_bind
+    socketserver.TCPServer.server_bind(self)
+  File "/nix/store/6334pjf6w2q623rgvwi499qaiym1p6yv-python3-3.11.14/lib/python3.11/socketserver.py", line 472, in server_bind
+    self.socket.bind(self.server_address)
+OSError: [Errno 98] Address already in use
+[start] Iniciando proxy na porta 24206...
+Traceback (most recent call last):
+  File "/home/runner/workspace/artifacts/hermes-webui/proxy.py", line 75, in <module>
+    server = http.server.ThreadingHTTPServer(("0.0.0.0", PROXY_PORT), ProxyHandler)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/nix/store/6334pjf6w2q623rgvwi499qaiym1p6yv-python3-3.11.14/lib/python3.11/socketserver.py", line 456, in __init__
+    self.server_bind()
+  File "/nix/store/6334pjf6w2q623rgvwi499qaiym1p6yv-python3-3.11.14/lib/python3.11/http/server.py", line 136, in server_bind
+    socketserver.TCPServer.server_bind(self)
+  File "/nix/store/6334pjf6w2q623rgvwi499qaiym1p6yv-python3-3.11.14/lib/python3.11/socketserver.py", line 472, in server_bind
+    self.socket.bind(self.server_address)
+OSError: [Errno 98] Address already in use
+~/workspace$ 
