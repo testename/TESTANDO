@@ -1,15 +1,13 @@
 """
-Thin reverse proxy: strips /hermes prefix and forwards to the real hermes-webui server.
+Thin reverse proxy: forwards all requests to the real hermes-webui server.
 """
 import http.server
 import urllib.request
 import urllib.error
 import os
-import sys
 
 PROXY_PORT = int(os.environ.get("PORT", "24206"))
 BACKEND_PORT = 8787
-PREFIX = "/hermes"
 
 
 class ProxyHandler(http.server.BaseHTTPRequestHandler):
@@ -17,11 +15,7 @@ class ProxyHandler(http.server.BaseHTTPRequestHandler):
         pass
 
     def _forward(self):
-        path = self.path
-        if path.startswith(PREFIX):
-            path = path[len(PREFIX):]
-        if not path or not path.startswith("/"):
-            path = "/" + path
+        path = self.path or "/"
 
         backend_url = f"http://127.0.0.1:{BACKEND_PORT}{path}"
 

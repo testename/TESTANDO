@@ -1,5 +1,5 @@
 kind = "web"
-previewPath = "/hermes/"
+previewPath = "/"
 title = "Hermes Web UI"
 version = "1.0.0"
 id = "artifacts/hermes-webui"
@@ -11,7 +11,7 @@ version = "1.0.0"
 
 [[services]]
 name = "web"
-paths = [ "/hermes/" ]
+paths = [ "/" ]
 localPort = 24206
 
 [services.development]
@@ -19,4 +19,4 @@ run = "bash /home/runner/workspace/artifacts/hermes-webui/start-hermes-webui.sh"
 
 [services.env]
 PORT = "24206"
-BASE_PATH = "/hermes/"
+BASE_PATH = "/"
