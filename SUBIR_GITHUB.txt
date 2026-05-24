@@ -1,101 +1,126 @@
 ================================================================================
-  PASSO A PASSO — SUBIR ESTE PROJETO PARA O GITHUB
+  SUBIR PROJETO NO GITHUB — TODOS OS COMANDOS DE UMA SÓ VEZ
   (Hermes Agent + Hermes Web UI no Replit)
 ================================================================================
 
-IMPORTANTE ANTES DE COMEÇAR
-────────────────────────────
-Duas pastas ficam FORA do repositório (são criadas durante o setup, não vão
-para o GitHub por serem grandes demais e específicas do ambiente):
-
-  /home/runner/hermes-env      ← ambiente Python com o Hermes Agent
-  /home/runner/hermes-webui    ← código-fonte do Hermes Web UI
-
-Tudo que está dentro de /home/runner/workspace (os arquivos do Replit) vai
-para o GitHub normalmente.
-
-================================================================================
-PARTE 1 — CRIAR O REPOSITÓRIO NO GITHUB
-================================================================================
-
-1. Acesse https://github.com e faça login.
-
-2. Clique em "New" (botão verde no canto superior esquerdo).
-
-3. Preencha:
-   - Repository name: hermes-replit   (ou qualquer nome que preferir)
+ANTES DE COMEÇAR — FAÇA ISSO NO SITE DO GITHUB
+────────────────────────────────────────────────
+1. Acesse https://github.com/new
+2. Preencha:
+   - Repository name: hermes-replit
    - Visibility: Private (recomendado) ou Public
-   - NÃO marque "Add a README file" (o projeto já tem arquivos)
-   - NÃO marque "Add .gitignore" (o projeto já tem)
-   - Clique em "Create repository"
-
-4. Copie a URL do repositório que o GitHub mostrar, no formato:
+   - NÃO marque nenhuma opção de inicialização (README, .gitignore, license)
+3. Clique em "Create repository"
+4. Copie a URL exibida, no formato:
    https://github.com/SEU_USUARIO/hermes-replit.git
 
-================================================================================
-PARTE 2 — CONFIGURAR O GIT NO REPLIT (Shell)
-================================================================================
-
-Abra o Shell do Replit (aba "Shell" no painel inferior) e execute:
-
-5. Configure seu nome e e-mail do GitHub:
-   git config --global user.name "Seu Nome"
-   git config --global user.email "seu@email.com"
-
-6. Conecte ao repositório remoto (substitua pela sua URL copiada no passo 4):
-   git remote add origin https://github.com/SEU_USUARIO/hermes-replit.git
-
-   (Se já existir um remote chamado "origin", use este comando antes:)
-   git remote set-url origin https://github.com/SEU_USUARIO/hermes-replit.git
-
-7. Verifique se há arquivos para commitar:
-   git status
-
-8. Se aparecerem arquivos não commitados, adicione e commite:
-   git add .
-   git commit -m "Setup completo: Hermes Agent + Hermes Web UI"
-
-9. Envie para o GitHub:
-   git push -u origin main
-
-10. O GitHub pedirá seu usuário e senha. Para a senha, USE UM TOKEN DE ACESSO
-    (não a senha da conta). Para criar um token:
-    - Acesse: https://github.com/settings/tokens
-    - Clique "Generate new token (classic)"
-    - Marque permissão: "repo" (full control)
-    - Clique "Generate token" e copie o token gerado
-    - Cole esse token quando o Git pedir a senha
+5. Crie um Token de Acesso Pessoal (vai usar no lugar da senha):
+   - Acesse: https://github.com/settings/tokens
+   - Clique: "Generate new token (classic)"
+   - Note (nome): replit-hermes
+   - Marque: repo (full control of private repositories)
+   - Expiration: 90 days (ou No expiration)
+   - Clique "Generate token"
+   - COPIE O TOKEN AGORA — ele só aparece uma vez!
 
 ================================================================================
-PARTE 3 — VERIFICAR
+AGORA ABRA O SHELL DO REPLIT E COLE ESSES COMANDOS UM DE CADA VEZ
 ================================================================================
 
-11. Acesse https://github.com/SEU_USUARIO/hermes-replit no navegador.
-    Você deve ver todos os arquivos do workspace, incluindo:
-    - artifacts/hermes-webui/  (scripts de start e proxy)
-    - artifacts/api-server/
-    - lib/
-    - scripts/
-    - pnpm-workspace.yaml
-    - package.json
-    - replit.md
+── PASSO 1: Configure seu usuário Git (substitua com seus dados) ─────────────
+
+git config --global user.name "Seu Nome Aqui"
+git config --global user.email "seu@email.com"
+
+── PASSO 2: Salve suas credenciais para não precisar digitar toda vez ─────────
+
+git config --global credential.helper store
+
+── PASSO 3: Adicione o repositório remoto (substitua pela sua URL) ────────────
+
+git remote add origin https://github.com/SEU_USUARIO/hermes-replit.git
+
+(Se aparecer erro "remote origin already exists", use este comando no lugar:)
+git remote set-url origin https://github.com/SEU_USUARIO/hermes-replit.git
+
+── PASSO 4: Verifique o status dos arquivos ───────────────────────────────────
+
+git status
+
+── PASSO 5: Adicione todos os arquivos ao commit ──────────────────────────────
+
+git add .
+
+── PASSO 6: Crie o commit com todos os arquivos ───────────────────────────────
+
+git commit -m "Setup completo: Hermes Agent + Hermes Web UI funcionando 100%"
+
+── PASSO 7: Envie tudo para o GitHub ─────────────────────────────────────────
+
+git push -u origin main
+
+  Quando pedir usuário e senha:
+  - Username: SEU_USUARIO_DO_GITHUB
+  - Password: COLE O TOKEN GERADO NO PASSO 5 ACIMA (não a senha da conta!)
+
+── PASSO 8: Confirme que subiu tudo ──────────────────────────────────────────
+
+Abra no navegador:
+https://github.com/SEU_USUARIO/hermes-replit
+
+Você deve ver todos os arquivos lá, incluindo:
+  ✅ setup.sh
+  ✅ SUBIR_GITHUB.txt
+  ✅ CLONAR_REPLIT.txt
+  ✅ artifacts/hermes-webui/start-hermes-webui.sh
+  ✅ artifacts/hermes-webui/proxy.py
+  ✅ artifacts/hermes-webui/.replit-artifact/artifact.toml
+  ✅ pnpm-workspace.yaml
+  ✅ package.json
 
 ================================================================================
-O QUE ESTÁ NO REPOSITÓRIO vs O QUE NÃO ESTÁ
+RESUMO DOS COMANDOS (copie e cole tudo de uma vez no Shell)
 ================================================================================
 
-✅ ESTÁ NO GITHUB:
-  - artifacts/hermes-webui/start-hermes-webui.sh
-  - artifacts/hermes-webui/proxy.py
-  - artifacts/hermes-webui/.replit-artifact/artifact.toml
-  - artifacts/api-server/  (servidor Express - skeleton)
-  - lib/, scripts/, pnpm-workspace.yaml, package.json
+Substitua os 3 valores antes de colar:
+  - "Seu Nome Aqui"          → seu nome real
+  - "seu@email.com"          → seu e-mail do GitHub
+  - SEU_USUARIO/hermes-replit → seu usuário e nome do repo
 
-❌ NÃO ESTÁ NO GITHUB (recriado no setup):
-  - /home/runner/hermes-env/       (venv Python com o Hermes Agent v0.14.0)
-  - /home/runner/hermes-webui/     (código-fonte do Hermes Web UI v0.51.130)
-  - /home/runner/.hermes/          (configurações pessoais: API key, config.yaml)
-  - node_modules/                  (recriado com pnpm install)
+────────────────────────────────────────────────────────────────────────────────
+
+git config --global user.name "Seu Nome Aqui"
+git config --global user.email "seu@email.com"
+git config --global credential.helper store
+git remote set-url origin https://github.com/SEU_USUARIO/hermes-replit.git 2>/dev/null || git remote add origin https://github.com/SEU_USUARIO/hermes-replit.git
+git add .
+git commit -m "Setup completo: Hermes Agent + Hermes Web UI funcionando 100%" 2>/dev/null || echo "Nada novo para commitar."
+git push -u origin main
+
+────────────────────────────────────────────────────────────────────────────────
+
+Quando pedir a senha: cole o TOKEN do GitHub (não a senha da conta).
+
+================================================================================
+O QUE VAI E O QUE NÃO VAI PARA O GITHUB
+================================================================================
+
+✅ VAI (está no repositório):
+   artifacts/hermes-webui/start-hermes-webui.sh
+   artifacts/hermes-webui/proxy.py
+   artifacts/hermes-webui/.replit-artifact/artifact.toml
+   artifacts/api-server/  (servidor Express)
+   lib/, scripts/
+   pnpm-workspace.yaml, package.json
+   setup.sh              ← script de setup automático
+   SUBIR_GITHUB.txt      ← este arquivo
+   CLONAR_REPLIT.txt     ← guia de clone
+
+❌ NÃO VAI (são recriados pelo setup.sh):
+   /home/runner/hermes-env/      ← venv Python (700MB+, fica fora do repo)
+   /home/runner/hermes-webui/    ← código do servidor web
+   /home/runner/.hermes/         ← sua configuração e API key (privado)
+   node_modules/                 ← recriado com pnpm install
 
 ================================================================================
 FIM — SUBIR_GITHUB.txt
